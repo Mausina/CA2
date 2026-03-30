@@ -1,0 +1,26 @@
+<div class="card mb-4">
+  <div class="card-header">
+    <h5>Add New Car</h5>
+  </div>
+  <div class="card-body">
+    <form (ngSubmit)="addItem()">
+      <div class="row g-2">
+        <div class="col-md-3">
+          <input type="text" class="form-control" placeholder="Make" [(ngModel)]="make" name="make" required />
+        </div>
+        <div class="col-md-3">
+          <input type="text" class="form-control" placeholder="Model" [(ngModel)]="model" name="model" required />
+        </div>
+        <div class="col-md-2">
+          <input type="text" class="form-control" placeholder="Year" [(ngModel)]="year" name="year" required />
+        </div>
+        <div class="col-md-3">
+          <input type="text" class="form-control" placeholder="Image URL" [(ngModel)]="image" name="image" />
+        </div>
+        <div class="col-md-1">
+          <button type="submit" class="btn btn-primary w-100">Add</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

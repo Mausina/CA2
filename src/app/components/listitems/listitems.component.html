@@ -1,0 +1,24 @@
+<h5>Total Cars: {{ service.items().length }}</h5>
+
+@if (service.items().length === 0) {
+  <div class="alert alert-info">No cars yet.</div>
+}
+
+<div class="row">
+  @for (car of service.items(); track car._id) {
+    <div class="col-md-4 mb-3">
+      <div class="card h-100">
+        @if (car.image) {
+          <img [src]="car.image" class="card-img-top" style="height:180px; object-fit:cover;" />
+        }
+        <div class="card-body">
+          <h5 class="card-title">{{ car.make }} {{ car.model }}</h5>
+          <p class="card-text text-muted">{{ car.year }}</p>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-danger btn-sm" (click)="deleteItem(car._id)">Delete</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>
